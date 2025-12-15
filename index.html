@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dark Fit Pro</title>
+    <style>
+        :root {
+            --bg-color: #0f1115;      /* 極深灰背景 */
+            --card-bg: #181b21;       /* 卡片背景 */
+            --primary: #3b82f6;       /* 亮藍色 */
+            --primary-dim: rgba(59, 130, 246, 0.15);
+            --text-main: #e2e8f0;     /* 淺灰白文字 */
+            --text-sub: #94a3b8;      /* 次要文字 */
+            --success: #10b981;       /* 成功綠 */
+            --border-color: #2d3748;
+            --input-bg: #000000;
+            --border-radius: 14px;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding-bottom: 100px;
+        }
+
+        /* --- Header --- */
+        header {
+            background: rgba(15, 17, 21, 0.85);
+            padding: 15px 20px;
+            position: sticky; top: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 { margin: 0; font-size: 1.2rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
+        
+        .reset-link {
+            font-size: 0.75rem; color: var(--text-sub); text-decoration: none;
+            padding: 6px 12px; background: #2d3748; border-radius: 20px; font-weight: 600;
+            transition: 0.2s;
+        }
+        .reset-link:active { background: var(--primary); color: #fff; }
+
+        /* --- Tabs --- */
+        .nav-container {
+            background: var(--bg-color);
+            padding: 12px 15px;
+            position: sticky; top: 61px; z-index: 99;
+        }
+
+        .nav-scroller {
+            display: flex; gap: 10px; overflow-x: auto; 
+            padding-bottom: 5px; scrollbar-width: none;
+        }
+        .nav-scroller::-webkit-scrollbar { display: none; }
+
+        .nav-btn {
+            background: #1e2229; border: 1px solid #333;
+            color: #718096; padding: 8px 18px;
+            border-radius: 20px; font-weight: 600; font-size: 0.9rem;
+            white-space: nowrap; transition: 0.2s;
+        }
+
+        .nav-btn.active {
+            background: var(--primary); color: #fff; border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+        }
+
+        /* --- Content --- */
+        .tab-content { display: none; padding: 15px; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section-header { margin-bottom: 20px; padding: 0 5px; }
+        .day-title { font-size: 1.4rem; font-weight: 700; margin: 0; color: #fff; }
+        .day-desc { font-size: 0.85rem; color: var(--text-sub); }
+
+        /* --- Card Design --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: 0.2s;
+        }
+        
+        .card.done { border-color: var(--success); background: rgba(16, 185, 129, 0.05); }
+
+        .card-header-row {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .ex-tag {
+            font-size: 0.7rem; font-weight: 700; color: #60a5fa;
+            background: rgba(59, 130, 246, 0.1); padding: 4px 8px; border-radius: 6px;
+            display: inline-block; margin-bottom: 6px; border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .ex-name { font-size: 1.1rem; font-weight: 700; color: #fff; display: block; margin-bottom: 4px; }
+        .ex-meta { font-size: 0.85rem; color: var(--text-sub); display: block; }
+
+        .swap-btn {
+            background: #2d3748; border: none;
+            color: #cbd5e0; font-size: 0.75rem; padding: 6px 10px;
+            border-radius: 8px; cursor: pointer; display: flex; align-items: center;
+            font-weight: 600; letter-spacing: 0.5px;
+        }
+        .swap-btn:active { background: var(--primary); color: #fff; }
+
+        .tips {
+            background: #121418; padding: 12px; border-radius: 8px;
+            font-size: 0.8rem; color: #a0aec0; line-height: 1.5; margin-bottom: 15px;
+            border-left: 3px solid #4a5568;
+        }
+
+        /* --- Inputs --- */
+        .input-row { display: flex; gap: 10px; align-items: flex-end; }
+        .field { flex: 1; }
+        .field label {
+            display: block; font-size: 0.7rem; font-weight: 700; 
+            color: #718096; margin-bottom: 5px; text-transform: uppercase;
+        }
+        
+        .modern-input {
+            width: 100%; padding: 12px; font-size: 1.1rem; font-weight: 600;
+            border: 1px solid #333; border-radius: 10px;
+            background: #000; color: #fff; text-align: center;
+            transition: 0.2s;
+        }
+        .modern-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 2px rgba(59,130,246,0.3); }
+
+        .fab-btn {
+            width: 48px; height: 48px; flex-shrink: 0;
+            background: #2d3748; color: #fff;
+            border: 1px solid #4a5568; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; cursor: pointer;
+            transition: 0.2s;
+        }
+        .fab-btn:active { transform: scale(0.95); }
+        .card.done .fab-btn { background: var(--success); border-color: var(--success); color: #000; }
+
+        .history-text {
+            text-align: right; margin-top: 10px; font-size: 0.75rem;
+            color: #586370; font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>DARK FIT.</h1>
+    <a href="#" class="reset-link" onclick="clearAllData()">重置</a>
+</header>
+
+<div class="nav-container">
+    <div class="nav-scroller">
+        <button class="nav-btn active" onclick="switchTab('mon')">週一</button>
+        <button class="nav-btn" onclick="switchTab('tue')">週二</button>
+        <button class="nav-btn" onclick="switchTab('wed')">週三</button>
+        <button class="nav-btn" onclick="switchTab('thu')">週四</button>
+        <button class="nav-btn" onclick="switchTab('fri')">週五</button>
+    </div>
+</div>
+
+<main id="app-root"></main>
+
+<script>
+    const schedule = {
+        mon: {
+            title: "週一：腿部轟炸",
+            desc: "Legs & Glutes Focus",
+            exercises: [
+                { 
+                    id: "m1", tag: "大腿前側",
+                    a: { name: "槓鈴深蹲", sets: "4組 x 8-10", tip: "核心收緊，膝蓋對準腳尖。" },
+                    b: { name: "腿推機 (Leg Press)", sets: "4組 x 10-12", tip: "背部貼緊椅背，不要鎖膝蓋。" }
+                },
+                { 
+                    id: "m2", tag: "腿後側",
+                    a: { name: "羅馬尼亞硬舉", sets: "3組 x 10-12", tip: "屁股向後推，背部打直。" },
+                    b: { name: "腿後勾機 (Curl)", sets: "3組 x 15", tip: "專注大腿後側收縮。" }
+                },
+                { 
+                    id: "m3", tag: "單邊/輔助",
+                    a: { name: "弓箭步走路", sets: "3組 x 20步", tip: "保持平衡，後膝近地。" },
+                    b: { name: "保加利亞分腿蹲", sets: "3組 x 10(邊)", tip: "身體微前傾，重心在前腳。" }
+                }
+            ]
+        },
+        tue: {
+            title: "週二：推類訓練",
+            desc: "Chest, Shoulders & Triceps",
+            exercises: [
+                { 
+                    id: "t1", tag: "胸肌主項",
+                    a: { name: "平板槓鈴臥推", sets: "4組 x 8-10", tip: "肩胛後收，手腕中立。" },
+                    b: { name: "平板啞鈴臥推", sets: "4組 x 10-12", tip: "增加動作幅度，感受拉伸。" }
+                },
+                { 
+                    id: "t2", tag: "肩膀",
+                    a: { name: "坐姿啞鈴肩推", sets: "3組 x 10-12", tip: "核心收緊，不拱腰。" },
+                    b: { name: "機械肩推", sets: "3組 x 12", tip: "控制離心下放速度。" }
+                },
+                { 
+                    id: "t3", tag: "輔助肌群",
+                    a: { name: "三頭繩索下壓", sets: "3組 x 15", tip: "大臂夾緊身體。" },
+                    b: { name: "窄距伏地挺身", sets: "3組 x 力竭", tip: "手肘貼近身體。" }
+                }
+            ]
+        },
+        wed: {
+            title: "週三：拉類訓練",
+            desc: "Back & Biceps",
+            exercises: [
+                { 
+                    id: "w1", tag: "背寬度",
+                    a: { name: "引體向上", sets: "4組 x 力竭", tip: "下巴過槓，全程控制。" },
+                    b: { name: "滑輪下拉", sets: "4組 x 10-12", tip: "想像用手肘撞口袋。" }
+                },
+                { 
+                    id: "w2", tag: "背厚度",
+                    a: { name: "槓鈴划船", sets: "3組 x 8-10", tip: "身體近乎平行地面。" },
+                    b: { name: "坐姿划船 (Cable)", sets: "3組 x 12", tip: "肩胛骨後收夾緊。" }
+                },
+                { 
+                    id: "w3", tag: "二頭肌",
+                    a: { name: "槓鈴彎舉", sets: "3組 x 12", tip: "身體不搖晃。" },
+                    b: { name: "啞鈴交替彎舉", sets: "3組 x 12(邊)", tip: "手掌旋轉向上。" }
+                }
+            ]
+        },
+        thu: {
+            title: "週四：核心有氧",
+            desc: "Active Recovery",
+            exercises: [
+                { 
+                    id: "th1", tag: "核心穩定",
+                    a: { name: "棒式 (Plank)", sets: "3組 x 60秒", tip: "身體一直線。" },
+                    b: { name: "死蟲式", sets: "3組 x 20下", tip: "下背貼死地面。" }
+                },
+                { 
+                    id: "th2", tag: "有氧",
+                    a: { name: "跑步機爬坡", sets: "30分鐘", tip: "坡度10-12，速度4-5。" },
+                    b: { name: "划船機", sets: "20分鐘", tip: "全身協調發力。" }
+                }
+            ]
+        },
+        fri: {
+            title: "週五：全身循環",
+            desc: "Full Body HIIT",
+            exercises: [
+                { 
+                    id: "f1", tag: "爆發力",
+                    a: { name: "高腳杯深蹲", sets: "4組 x 15", tip: "動作連貫。" },
+                    b: { name: "戰繩 (Battle Rope)", sets: "4組 x 30秒", tip: "核心收緊。" }
+                },
+                { 
+                    id: "f2", tag: "心肺",
+                    a: { name: "波比跳 (Burpees)", sets: "4組 x 10", tip: "落地輕盈。" },
+                    b: { name: "登山者 (Climbers)", sets: "4組 x 40下", tip: "膝蓋提向胸口。" }
+                }
+            ]
+        }
+    };
+
+    function init() {
+        const root = document.getElementById('app-root');
+        root.innerHTML = '';
+
+        for (const [day, data] of Object.entries(schedule)) {
+            let html = `<div id="${day}" class="tab-content">`;
+            
+            html += `
+                <div class="section-header">
+                    <h2 class="day-title">${data.title}</h2>
+                    <span class="day-desc">${data.desc}</span>
+                </div>
+            `;
+
+            data.exercises.forEach(ex => {
+                const pref = localStorage.getItem(`pref_${ex.id}`) || 'a';
+                const currentPlan = ex[pref];
+                const storeKey = `log_${ex.id}_${pref}`;
+                const store = JSON.parse(localStorage.getItem(storeKey)) || {};
+                
+                const doneClass = store.done ? 'done' : '';
+                const lastLog = store.ts ? `LAST: ${store.val1}kg / ${store.val2} (${store.ts})` : 'NO DATA';
+                const btnLabel = pref === 'a' ? 'Plan A' : 'Plan B';
+
+                html += `
+                <div class="card ${doneClass}" id="c_${ex.id}">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="ex-tag">${ex.tag}</span>
+                            <span class="ex-name">${currentPlan.name}</span>
+                            <span class="ex-meta">${currentPlan.sets}</span>
+                        </div>
+                        <button class="swap-btn" onclick="togglePlan('${day}', '${ex.id}')">
+                            <span style="font-size:1.1em; margin-right:4px;">⇄</span> ${btnLabel}
+                        </button>
+                    </div>
+                    
+                    <div class="tips">💡 ${currentPlan.tip}</div>
+
+                    <div class="input-row">
+                        <div class="field">
+                            <label>KG</label>
+                            <input type="number" class="modern-input" id="v1_${ex.id}" placeholder="-" value="${store.val1 || ''}">
+                        </div>
+                        <div class="field">
+                            <label>REPS</label>
+                            <input type="number" class="modern-input" id="v2_${ex.id}" placeholder="-" value="${store.val2 || ''}">
+                        </div>
+                        <button class="fab-btn" onclick="save('${ex.id}')">
+                            ✓
+                        </button>
+                    </div>
+                    <div class="history-text" id="h_${ex.id}">${lastLog}</div>
+                </div>`;
+            });
+
+            html += `</div>`;
+            root.innerHTML += html;
+        }
+
+        const lastTab = localStorage.getItem('activeTab_dark') || 'mon';
+        switchTab(lastTab);
+    }
+
+    window.togglePlan = function(day, exId) {
+        const currentPref = localStorage.getItem(`pref_${exId}`) || 'a';
+        const newPref = currentPref === 'a' ? 'b' : 'a'; 
+        localStorage.setItem(`pref_${exId}`, newPref);
+        init();
+        switchTab(day);
+    }
+
+    window.switchTab = function(day) {
+        document.querySelectorAll('.tab-content').forEach(e => e.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(e => e.classList.remove('active'));
+        document.getElementById(day).classList.add('active');
+        const btns = document.querySelectorAll('.nav-btn');
+        btns.forEach(b => { if(b.getAttribute('onclick').includes(day)) b.classList.add('active'); });
+        localStorage.setItem('activeTab_dark', day);
+    }
+
+    window.save = function(id) {
+        const pref = localStorage.getItem(`pref_${id}`) || 'a';
+        const v1 = document.getElementById(`v1_${id}`).value;
+        const v2 = document.getElementById(`v2_${id}`).value;
+        
+        if(!v1 && !v2) return;
+
+        const now = new Date();
+        const timeStr = `${now.getMonth()+1}/${now.getDate()} ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`;
+        
+        const data = { val1: v1, val2: v2, done: true, ts: timeStr };
+        localStorage.setItem(`log_${id}_${pref}`, JSON.stringify(data));
+
+        document.getElementById(`c_${id}`).classList.add('done');
+        document.getElementById(`h_${id}`).innerText = `SAVED: ${v1}kg / ${v2} (${timeStr})`;
+    }
+
+    window.clearAllData = function() {
+        if(confirm('RESET ALL DATA?')) {
+            localStorage.clear();
+            init();
+        }
+    }
+
+    init();
+</script>
+</body>
+</html>
