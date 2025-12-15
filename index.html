@@ -74,88 +74,29 @@
     }
 
     /* Dashboard */
-    .dash{
-      padding:12px 15px 0 15px;
-    }
-    .dash-grid{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap:12px;
-    }
+    .dash{ padding:12px 15px 0 15px; }
+    .dash-grid{ display:grid; grid-template-columns: 1fr; gap:12px; }
     .dash-card{
       background:var(--card-bg);
       border:1px solid var(--border-color);
       border-radius: var(--border-radius);
       padding:14px;
     }
-    .dash-title{
-      display:flex; justify-content:space-between; align-items:center;
-      gap:10px;
-      margin-bottom:10px;
-    }
-    .dash-title h2{
-      margin:0;
-      font-size:.95rem;
-      font-weight:800;
-      color:#fff;
-    }
+    .dash-title{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
+    .dash-title h2{ margin:0; font-size:.95rem; font-weight:800; color:#fff; }
     .badge{
-      font-size:.72rem;
-      padding:4px 8px;
-      border-radius:999px;
-      border:1px solid rgba(148,163,184,.25);
-      color:var(--text-sub);
-      background: rgba(148,163,184,.08);
+      font-size:.72rem; padding:4px 8px; border-radius:999px;
+      border:1px solid rgba(148,163,184,.25); color:var(--text-sub); background: rgba(148,163,184,.08);
       white-space:nowrap;
     }
-    .badge.good{
-      color:#052e1b;
-      border-color: rgba(16,185,129,.35);
-      background: rgba(16,185,129,.9);
-    }
-    .badge.warn{
-      color:#2a1600;
-      border-color: rgba(251,191,36,.35);
-      background: rgba(251,191,36,.9);
-    }
-    .badge.bad{
-      color:#2b0a0a;
-      border-color: rgba(239,68,68,.35);
-      background: rgba(239,68,68,.9);
-    }
-    .dash-metric{
-      display:flex; align-items:baseline; gap:10px;
-      margin-bottom:6px;
-    }
-    .dash-big{
-      font-size:1.6rem;
-      font-weight:900;
-      letter-spacing:.3px;
-      color:#fff;
-    }
-    .dash-sub{
-      font-size:.85rem;
-      color:var(--text-sub);
-    }
-    .progress{
-      height:10px;
-      width:100%;
-      background: rgba(148,163,184,.12);
-      border-radius:999px;
-      overflow:hidden;
-      border: 1px solid rgba(45,55,72,.6);
-    }
-    .bar{
-      height:100%;
-      width:0%;
-      background: linear-gradient(90deg, rgba(59,130,246,.9), rgba(16,185,129,.9));
-    }
-    .dash-note{
-      margin-top:10px;
-      font-size:.78rem;
-      color:var(--text-sub);
-      line-height:1.4;
-    }
+    .badge.good{ color:#052e1b; border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.9); }
+    .badge.warn{ color:#2a1600; border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.9); }
+    .dash-metric{ display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
+    .dash-big{ font-size:1.6rem; font-weight:900; letter-spacing:.3px; color:#fff; }
+    .dash-sub{ font-size:.85rem; color:var(--text-sub); }
+    .progress{ height:10px; width:100%; background: rgba(148,163,184,.12); border-radius:999px; overflow:hidden; border: 1px solid rgba(45,55,72,.6); }
+    .bar{ height:100%; width:0%; background: linear-gradient(90deg, rgba(59,130,246,.9), rgba(16,185,129,.9)); }
+    .dash-note{ margin-top:10px; font-size:.78rem; color:var(--text-sub); line-height:1.4; }
 
     /* Content */
     .tab-content{ display:none; padding:15px; animation:fadeIn .25s ease; }
@@ -176,147 +117,63 @@
       position:relative;
       transition:.2s;
     }
-    .card.done{
-      border-color: var(--success);
-      background: rgba(16,185,129,.06);
-    }
+    .card.done{ border-color: var(--success); background: rgba(16,185,129,.06); }
 
-    .card-header-row{
-      display:flex; justify-content:space-between; align-items:flex-start;
-      margin-bottom:12px;
-      gap:10px;
-    }
+    .card-header-row{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; gap:10px; }
     .ex-tag{
       font-size:.7rem; font-weight:800; color:#60a5fa;
       background: rgba(59,130,246,.1);
       padding:4px 8px; border-radius:6px;
-      display:inline-block;
-      margin-bottom:6px;
-      border:1px solid rgba(59,130,246,.2);
+      display:inline-block; margin-bottom:6px; border:1px solid rgba(59,130,246,.2);
     }
     .ex-name{ font-size:1.05rem; font-weight:800; color:#fff; display:block; margin-bottom:4px; }
     .ex-meta{ font-size:.85rem; color:var(--text-sub); display:block; }
 
     .swap-btn{
-      background:#2d3748; border:none;
-      color:#cbd5e0; font-size:.75rem; padding:6px 10px;
-      border-radius:8px; cursor:pointer;
-      display:flex; align-items:center;
-      font-weight:700; letter-spacing:.2px;
-      flex-shrink:0;
+      background:#2d3748; border:none; color:#cbd5e0; font-size:.75rem; padding:6px 10px;
+      border-radius:8px; cursor:pointer; display:flex; align-items:center; font-weight:700; letter-spacing:.2px; flex-shrink:0;
     }
     .swap-btn:active{ background:var(--primary); color:#fff; }
 
     .tips{
-      background:var(--card-bg-2);
-      padding:12px;
-      border-radius:8px;
-      font-size:.8rem;
-      color:#a0aec0;
-      line-height:1.5;
-      margin-bottom:15px;
-      border-left:3px solid #4a5568;
+      background:var(--card-bg-2); padding:12px; border-radius:8px; font-size:.8rem; color:#a0aec0;
+      line-height:1.5; margin-bottom:15px; border-left:3px solid #4a5568;
     }
 
     /* Inputs */
     .input-row{ display:flex; gap:10px; align-items:flex-end; }
     .field{ flex:1; }
     .field label{
-      display:block;
-      font-size:.7rem;
-      font-weight:800;
-      color:#718096;
-      margin-bottom:5px;
-      text-transform:uppercase;
-      letter-spacing:.4px;
+      display:block; font-size:.7rem; font-weight:800; color:#718096; margin-bottom:5px; text-transform:uppercase; letter-spacing:.4px;
     }
     .modern-input{
-      width:100%;
-      padding:12px;
-      font-size:1.05rem;
-      font-weight:700;
-      border:1px solid #333;
-      border-radius:10px;
-      background:var(--input-bg);
-      color:#fff;
-      text-align:center;
-      transition:.2s;
-      -moz-appearance:textfield;
+      width:100%; padding:12px; font-size:1.05rem; font-weight:700; border:1px solid #333; border-radius:10px;
+      background:var(--input-bg); color:#fff; text-align:center; transition:.2s; -moz-appearance:textfield;
     }
-    .modern-input:focus{
-      border-color:var(--primary);
-      outline:none;
-      box-shadow:0 0 0 2px rgba(59,130,246,.25);
-    }
+    .modern-input:focus{ border-color:var(--primary); outline:none; box-shadow:0 0 0 2px rgba(59,130,246,.25); }
 
     .fab-btn{
-      width:48px; height:48px;
-      flex-shrink:0;
-      background:#2d3748;
-      color:#fff;
-      border:1px solid #4a5568;
-      border-radius:12px;
-      display:flex; align-items:center; justify-content:center;
-      font-size:1.2rem;
-      cursor:pointer;
-      transition:.2s;
+      width:48px; height:48px; flex-shrink:0; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:12px;
+      display:flex; align-items:center; justify-content:center; font-size:1.2rem; cursor:pointer; transition:.2s;
     }
     .fab-btn:active{ transform:scale(.95); }
-    .card.done .fab-btn{
-      background:var(--success);
-      border-color:var(--success);
-      color:#000;
-      font-weight:900;
-    }
+    .card.done .fab-btn{ background:var(--success); border-color:var(--success); color:#000; font-weight:900; }
 
     .history-text{
-      text-align:right;
-      margin-top:10px;
-      font-size:.75rem;
-      color:#586370;
+      text-align:right; margin-top:10px; font-size:.75rem; color:#586370;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
 
-    /* Cardio widget inside day */
-    .mini-cardio{
-      background: rgba(59,130,246,.06);
-      border: 1px solid rgba(59,130,246,.22);
-    }
-    .mini-row{
-      display:flex;
-      gap:10px;
-      align-items:flex-end;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      margin-top:10px;
-    }
+    /* Cardio widget */
+    .mini-cardio{ background: rgba(59,130,246,.06); border: 1px solid rgba(59,130,246,.22); }
+    .mini-row{ display:flex; gap:10px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; margin-top:10px; }
     .toggle-btn{
-      padding:10px 12px;
-      border-radius:12px;
-      border:1px solid #4a5568;
-      background:#1e2229;
-      color:#e2e8f0;
-      font-weight:800;
-      cursor:pointer;
-      min-width:110px;
-      text-align:center;
+      padding:10px 12px; border-radius:12px; border:1px solid #4a5568; background:#1e2229; color:#e2e8f0; font-weight:800; cursor:pointer;
+      min-width:110px; text-align:center;
     }
-    .toggle-btn.on{
-      background: rgba(16,185,129,.9);
-      border-color: rgba(16,185,129,.9);
-      color:#052e1b;
-    }
-    .toggle-btn.off{
-      background: rgba(239,68,68,.85);
-      border-color: rgba(239,68,68,.85);
-      color:#2b0a0a;
-    }
-    .subtle{
-      font-size:.78rem;
-      color: var(--text-sub);
-      margin-top:8px;
-      line-height:1.35;
-    }
+    .toggle-btn.on{ background: rgba(16,185,129,.9); border-color: rgba(16,185,129,.9); color:#052e1b; }
+    .toggle-btn.off{ background: rgba(239,68,68,.85); border-color: rgba(239,68,68,.85); color:#2b0a0a; }
+    .subtle{ font-size:.78rem; color: var(--text-sub); margin-top:8px; line-height:1.35; }
   </style>
 </head>
 
@@ -344,19 +201,14 @@
           <h2>每週有氧總量</h2>
           <span class="badge" id="weeklyBadge">—</span>
         </div>
-
         <div class="dash-metric">
           <div class="dash-big" id="weeklyMinutes">0</div>
           <div class="dash-sub">分鐘 / 週</div>
         </div>
-
         <div class="progress" aria-label="weekly cardio progress">
           <div class="bar" id="weeklyBar"></div>
         </div>
-
-        <div class="dash-note" id="weeklyNote">
-          目標：每週 150–300 分鐘（你可按自己恢復能力逐步加）。 
-        </div>
+        <div class="dash-note" id="weeklyNote">目標：每週 150–300 分鐘（可按恢復能力逐步加）。</div>
       </div>
     </div>
   </section>
@@ -364,10 +216,9 @@
   <main id="app-root"></main>
 
 <script>
-  // ===== App Namespace (避免 localStorage key 撞到其他專案) =====
-  const APP = "darkfit_v4_";
+  // App Namespace（避免 localStorage key 撞其他專案）
+  const APP = "darkfit_v5_";
 
-  // ===== 週目標（用作 dashboard 顯示）=====
   const WEEKLY_GOAL_MIN = 150;
   const WEEKLY_GOAL_MAX = 300;
 
@@ -379,17 +230,16 @@
     return `${mm}月${dd}日 ${hh}:${mi}`;
   }
 
-  // ===== 有氧設定（每日建議分鐘）=====
+  // 有氧建議（每日）
   const cardioPlan = {
-    mon: { label: "收尾有氧（Zone 2）", recommended: 15, hint: "斜坡快走 / 單車 / 划船，維持可講到嘢嘅強度。" },
-    tue: { label: "收尾有氧（Zone 2）", recommended: 15, hint: "單車 / 划船 / 滑步機，保持中等強度。" },
-    wed: { label: "收尾有氧（Zone 2）", recommended: 15, hint: "快走 / 滑步機，避免拉爆腿（保持可恢復）。" },
-    thu: { label: "主有氧（Zone 2）", recommended: 60, hint: "45–60 分鐘 Zone 2；核心 10 分鐘。" },
-    fri: { label: "HIIT 間歇", recommended: 15, hint: "例：30秒快 + 90秒慢 × 6–10 組（總 12–20 分鐘）。" }
+    mon: { label: "收尾有氧（Zone 2）", recommended: 15, hint: "斜坡快走 / 單車 / 划船，保持中等強度。" },
+    tue: { label: "收尾有氧（Zone 2）", recommended: 15, hint: "單車 / 划船 / 滑步機，維持可對話強度。" },
+    wed: { label: "收尾有氧（Zone 2）", recommended: 15, hint: "快走 / 滑步機，避免過度疲勞。" },
+    thu: { label: "主有氧（Zone 2）", recommended: 60, hint: "45–60 分鐘；核心訓練放重訓卡片內。" },
+    fri: { label: "HIIT 間歇", recommended: 15, hint: "例：30秒快 + 90秒慢 × 6–10 組（12–20 分鐘）。" }
   };
 
   function cardioKey(day){ return `${APP}cardio_${day}`; }
-
   function getCardio(day){
     const base = { minutes: cardioPlan[day].recommended, done: false, ts: "" };
     try{
@@ -401,11 +251,8 @@
         done: Boolean(parsed.done),
         ts: parsed.ts || ""
       };
-    } catch(e){
-      return base;
-    }
+    } catch(e){ return base; }
   }
-
   function setCardio(day, payload){
     localStorage.setItem(cardioKey(day), JSON.stringify(payload));
   }
@@ -416,43 +263,30 @@
       return sum + (c.done ? (Number(c.minutes)||0) : 0);
     }, 0);
   }
-
   function getWeeklyCardioPlannedMinutes(){
     return ["mon","tue","wed","thu","fri"].reduce((sum, day) => sum + cardioPlan[day].recommended, 0);
   }
-
   function renderWeeklyDashboard(){
     const done = getWeeklyCardioDoneMinutes();
     const planned = getWeeklyCardioPlannedMinutes();
-
-    const minutesEl = document.getElementById("weeklyMinutes");
-    const badgeEl = document.getElementById("weeklyBadge");
-    const barEl = document.getElementById("weeklyBar");
-    const noteEl = document.getElementById("weeklyNote");
-
-    minutesEl.textContent = done;
-
-    // progress bar: 用 300 作滿格（可視化）
+    document.getElementById("weeklyMinutes").textContent = done;
+    const bar = document.getElementById("weeklyBar");
     const pct = Math.max(0, Math.min(100, (done / WEEKLY_GOAL_MAX) * 100));
-    barEl.style.width = `${pct}%`;
-
-    // badge state
-    badgeEl.classList.remove("good","warn","bad");
+    bar.style.width = `${pct}%`;
+    const badge = document.getElementById("weeklyBadge");
+    badge.classList.remove("good","warn");
     if(done >= WEEKLY_GOAL_MIN && done <= WEEKLY_GOAL_MAX){
-      badgeEl.textContent = "達標";
-      badgeEl.classList.add("good");
-    }else if(done < WEEKLY_GOAL_MIN){
-      badgeEl.textContent = "偏低";
-      badgeEl.classList.add("warn");
-    }else{
-      badgeEl.textContent = "偏高";
-      badgeEl.classList.add("warn");
+      badge.textContent = "達標"; badge.classList.add("good");
+    } else if(done < WEEKLY_GOAL_MIN){
+      badge.textContent = "偏低"; badge.classList.add("warn");
+    } else {
+      badge.textContent = "偏高"; badge.classList.add("warn");
     }
-
-    noteEl.textContent = `本週已完成：${done} 分鐘｜建議計劃：${planned} 分鐘｜目標區間：${WEEKLY_GOAL_MIN}–${WEEKLY_GOAL_MAX} 分鐘。`;
+    document.getElementById("weeklyNote").textContent =
+      `本週已完成：${done} 分鐘｜建議計劃：${planned} 分鐘｜目標區間：${WEEKLY_GOAL_MIN}–${WEEKLY_GOAL_MAX} 分鐘。`;
   }
 
-  // ===== 訓練菜單（每日至少 4 個動作；含 Plan A/B）=====
+  // 訓練菜單：Plan A 常見自由重量；Plan B 全機械化
   const schedule = {
     mon: {
       title: "週一：腿部轟炸",
@@ -460,23 +294,23 @@
       exercises: [
         {
           id:"m1", tag:"大腿前側",
-          a:{ name:"槓鈴深蹲", sets:"4組 x 8–10", tip:"核心收緊，膝蓋對準腳尖；下降控制，起身用腳跟發力。" },
-          b:{ name:"腿推機 (Leg Press)", sets:"4組 x 10–12", tip:"背部貼緊椅背；頂點唔好鎖膝；下降慢一拍。" }
+          a:{ name:"槓鈴深蹲", sets:"4組 x 6–10", tip:"核心收緊；膝蓋對準腳尖；下降控制，腳跟發力。" },
+          b:{ name:"Leg Press（腿推機）", sets:"4組 x 8–12", tip:"背貼椅背；頂點勿鎖膝；離心慢一拍。" }
         },
         {
           id:"m2", tag:"腿後側",
-          a:{ name:"羅馬尼亞硬舉 (RDL)", sets:"3–4組 x 8–12", tip:"髖鉸鏈主導；背打直；感受腿後拉伸再推返上。" },
-          b:{ name:"腿後勾機 (Leg Curl)", sets:"3–4組 x 12–15", tip:"控制離心；頂峰收縮停 1 秒；唔好借力彈。" }
+          a:{ name:"羅馬尼亞硬舉 (RDL)", sets:"3–4組 x 8–12", tip:"髖鉸鏈主導；背打直；感受腿後拉伸。" },
+          b:{ name:"Leg Curl（腿後勾機）", sets:"3–4組 x 12–15", tip:"頂峰停 1 秒；避免借力彈起。" }
         },
         {
-          id:"m3", tag:"單邊/臀腿",
-          a:{ name:"保加利亞分腿蹲", sets:"3組 x 8–10（每邊）", tip:"身體微前傾；重心落前腳；落到底保持穩定。" },
-          b:{ name:"弓箭步走路", sets:"3組 x 20步", tip:"步幅穩；後膝近地；核心收緊避免晃。" }
+          id:"m3", tag:"單邊/股四頭",
+          a:{ name:"保加利亞分腿蹲", sets:"3組 x 8–10/邊", tip:"身體微前傾；重心前腳；穩定控制。" },
+          b:{ name:"Leg Extension（伸腿機）", sets:"3組 x 12–15", tip:"頂峰收縮停 1 秒；下降慢。" }
         },
         {
-          id:"m4", tag:"臀/小腿",
-          a:{ name:"臀推 (Hip Thrust)", sets:"3組 x 10–12", tip:"頂峰夾臀停 1 秒；腰唔好過度反弓。" },
-          b:{ name:"小腿提踵 (Calf Raise)", sets:"3組 x 12–20", tip:"全程幅度；頂峰停；下降慢。" }
+          id:"m4", tag:"臀部",
+          a:{ name:"臀推 (Hip Thrust)", sets:"3組 x 8–12", tip:"頂峰夾臀停 1 秒；腰勿過度反弓。" },
+          b:{ name:"Hip Abduction Machine（外展機）", sets:"3組 x 15–20", tip:"全程張力；頂峰停；避免聳肩代償。" }
         }
       ]
     },
@@ -486,23 +320,23 @@
       exercises: [
         {
           id:"t1", tag:"胸肌主項",
-          a:{ name:"平板槓鈴臥推", sets:"4組 x 6–10", tip:"肩胛後收下壓；手腕中立；最後 1–2 下有挑戰。" },
-          b:{ name:"平板啞鈴臥推", sets:"4組 x 8–12", tip:"幅度更大；控制下降；頂峰唔好撞鈴。" }
+          a:{ name:"平板槓鈴臥推", sets:"4組 x 6–10", tip:"肩胛後收下壓；手腕中立；下胸位置。" },
+          b:{ name:"Machine Chest Press（胸推機）", sets:"4組 x 8–12", tip:"肩胛穩定；全程控制；頂峰勿撞停。" }
         },
         {
           id:"t2", tag:"肩推主項",
-          a:{ name:"坐姿啞鈴肩推", sets:"3–4組 x 8–12", tip:"核心收緊；唔好拱腰；用肩推而唔係用腰頂。" },
-          b:{ name:"機械肩推", sets:"3–4組 x 10–12", tip:"下降慢；推起有力；避免聳肩。" }
+          a:{ name:"坐姿啞鈴肩推", sets:"3–4組 x 8–12", tip:"核心收緊；避免拱腰；路徑垂直。" },
+          b:{ name:"Shoulder Press Machine（肩推機）", sets:"3–4組 x 10–12", tip:"下降慢；推起有力；避免聳肩。" }
         },
         {
-          id:"t3", tag:"上胸/輔助",
-          a:{ name:"上斜啞鈴臥推", sets:"3組 x 8–12", tip:"上斜角度唔好太高；肘略收；控制落點。" },
-          b:{ name:"上斜飛鳥", sets:"3組 x 12–15", tip:"手肘微彎固定；感受胸拉伸；唔好過深。" }
+          id:"t3", tag:"上胸/胸型",
+          a:{ name:"上斜啞鈴臥推", sets:"3組 x 8–12", tip:"上斜角度中等；肘略收；控制落點。" },
+          b:{ name:"Incline Chest Press（上斜胸推機）", sets:"3組 x 10–12", tip:"中等角度；全程張力；節奏穩。" }
         },
         {
           id:"t4", tag:"肩側/三頭",
-          a:{ name:"側平舉 (Lateral Raise)", sets:"3組 x 12–20", tip:"輕重量高次數；手肘略高過手腕；唔好借力擺。" },
-          b:{ name:"三頭繩索下壓", sets:"3組 x 12–15", tip:"大臂夾緊；只郁小臂；底部外旋夾緊。" }
+          a:{ name:"側平舉 (Lateral Raise)", sets:"3組 x 12–20", tip:"手肘略高過手腕；輕重量高次數。" },
+          b:{ name:"Cable Pushdown（繩索三頭下壓）", sets:"3組 x 10–15", tip:"大臂夾緊；只郁前臂；底部外旋夾緊。" }
         }
       ]
     },
@@ -512,23 +346,23 @@
       exercises: [
         {
           id:"w1", tag:"背寬度",
-          a:{ name:"引體向上", sets:"4組 x 6–10（或力竭）", tip:"全程控制；肩胛先下壓再拉；唔好擺動。" },
-          b:{ name:"滑輪下拉", sets:"4組 x 8–12", tip:"用手肘帶動；拉到上胸；頂峰停 1 秒。" }
+          a:{ name:"引體向上（可輔助）", sets:"4組 x 6–10", tip:"肩胛先下壓再拉；全程控制；避免擺動。" },
+          b:{ name:"Lat Pulldown（下拉機）", sets:"4組 x 8–12", tip:"拉向上胸；手肘帶動；頂峰停 1 秒。" }
         },
         {
           id:"w2", tag:"背厚度",
-          a:{ name:"槓鈴划船", sets:"4組 x 6–10", tip:"髖鉸鏈穩；背打直；拉到肚臍附近。" },
-          b:{ name:"坐姿划船 (Cable)", sets:"4組 x 10–12", tip:"肩胛夾緊；唔好聳肩；回程延展背肌。" }
+          a:{ name:"槓鈴划船", sets:"4組 x 6–10", tip:"髖鉸鏈穩；背打直；拉向肚臍位。" },
+          b:{ name:"Seated Row（坐姿划船機）", sets:"4組 x 10–12", tip:"肩胛夾緊；回程延展；避免聳肩。" }
         },
         {
-          id:"w3", tag:"單邊背",
-          a:{ name:"單臂啞鈴划船", sets:"3組 x 8–12（每邊）", tip:"身體穩；拉向髖；避免扭腰借力。" },
-          b:{ name:"胸托划船 (Chest-supported Row)", sets:"3組 x 10–12", tip:"減少下背負擔；控制離心；集中背部發力。" }
+          id:"w3", tag:"機械單邊",
+          a:{ name:"單臂啞鈴划船", sets:"3組 x 8–12/邊", tip:"身體穩；拉向髖；避免扭腰借力。" },
+          b:{ name:"Chest-supported Row（胸托划船機）", sets:"3組 x 10–12", tip:"減少下背負擔；離心控制；集中背部。" }
         },
         {
           id:"w4", tag:"後三角/肩胛",
-          a:{ name:"Face Pull", sets:"3組 x 12–20", tip:"拉向面部；手肘打開；頂峰外旋夾緊。" },
-          b:{ name:"反向飛鳥 (Rear Delt Fly)", sets:"3組 x 12–20", tip:"動作幅度唔使好大；穩定控制；唔好耸肩。" }
+          a:{ name:"Face Pull（繩索）", sets:"3組 x 12–20", tip:"拉向面部；手肘打開；外旋夾緊。" },
+          b:{ name:"Reverse Pec Deck（反向飛鳥機）", sets:"3組 x 12–20", tip:"肩胛控制；幅度適中；節奏穩。" }
         }
       ]
     },
@@ -538,23 +372,23 @@
       exercises: [
         {
           id:"th1", tag:"核心穩定",
-          a:{ name:"棒式 (Plank)", sets:"3組 x 45–60秒", tip:"身體一直線；臀部收緊；保持呼吸。" },
-          b:{ name:"側棒式 (Side Plank)", sets:"3組 x 30–45秒（每邊）", tip:"骨盆保持中立；唔好塌腰。" }
+          a:{ name:"棒式 (Plank)", sets:"3組 x 45–60秒", tip:"身體一直線；臀部收緊；呼吸穩定。" },
+          b:{ name:"Ab Crunch Machine（腹肌機）", sets:"3組 x 12–15", tip:"縮腹主導；頂峰停；勿猛力拉頸。" }
         },
         {
           id:"th2", tag:"核心控制",
-          a:{ name:"死蟲式 (Deadbug)", sets:"3組 x 10–12（每邊）", tip:"下背貼地；慢慢伸展；保持張力。" },
-          b:{ name:"Pallof Press（抗旋轉）", sets:"3組 x 10–12（每邊）", tip:"身體唔好轉；呼氣推出；控制回程。" }
+          a:{ name:"死蟲式 (Deadbug)", sets:"3組 x 10–12/邊", tip:"下背貼地；慢慢伸展；保持張力。" },
+          b:{ name:"Cable Pallof Press（抗旋轉）", sets:"3組 x 10–12/邊", tip:"身體唔好轉；呼氣推出；控制回程。" }
         },
         {
           id:"th3", tag:"臀腿啟動",
-          a:{ name:"臀橋 (Glute Bridge)", sets:"3組 x 12–15", tip:"頂峰夾臀；唔好用腰頂；節奏控制。" },
-          b:{ name:"臀外展 (Abduction)", sets:"3組 x 15–20", tip:"慢慢開合；頂峰停；唔好借力。" }
+          a:{ name:"臀橋 (Glute Bridge)", sets:"3組 x 12–15", tip:"頂峰夾臀；勿用腰頂；節奏控制。" },
+          b:{ name:"Hip Abduction Machine（外展機）", sets:"3組 x 15–20", tip:"慢慢開合；頂峰停；全程張力。" }
         },
         {
-          id:"th4", tag:"伸展放鬆",
-          a:{ name:"髖屈肌 + 臀部伸展", sets:"8–10分鐘", tip:"每個姿勢 30–60 秒；呼吸放慢；唔好彈震。" },
-          b:{ name:"背闊/胸椎放鬆", sets:"8–10分鐘", tip:"泡沫軸或伸展；保持舒服範圍。" }
+          id:"th4", tag:"伸展/放鬆",
+          a:{ name:"髖屈肌 + 臀部伸展", sets:"8–10分鐘", tip:"每姿勢 30–60 秒；呼吸放慢；唔好彈震。" },
+          b:{ name:"Back Extension Machine（背伸展機，輕量）", sets:"8–10分鐘", tip:"活動度優先；控制幅度；避免過伸。" }
         }
       ]
     },
@@ -563,30 +397,32 @@
       desc: "12–20分鐘 HIIT + 20–30分鐘循環（按恢復調整）",
       exercises: [
         {
-          id:"f1", tag:"下肢/全身",
-          a:{ name:"高腳杯深蹲", sets:"4組 x 12–15", tip:"節奏連貫；保持核心；唔好塌膝。" },
-          b:{ name:"壺鈴擺盪 (KB Swing)", sets:"4組 x 15–20", tip:"髖爆發；唔係用手舉；背保持中立。" }
+          id:"f1", tag:"心肺爆發",
+          a:{ name:"壺鈴擺盪", sets:"4組 x 15–20", tip:"髖爆發；非手臂擺動；背中立。" },
+          b:{ name:"Rower / Bike Sprint（划船機/風阻單車）", sets:"6–10 組 30秒快+90秒慢", tip:"快段用力；慢段恢復；總 12–20 分鐘。" }
         },
         {
-          id:"f2", tag:"心肺",
-          a:{ name:"波比跳 (Burpees)", sets:"4組 x 8–12", tip:"落地輕；保持節奏；可改做無跳版。" },
-          b:{ name:"登山者 (Climbers)", sets:"4組 x 30–50", tip:"核心鎖緊；髖保持低；速度穩定。" }
+          id:"f2", tag:"腿部代謝",
+          a:{ name:"高腳杯深蹲", sets:"4組 x 12–15", tip:"節奏連貫；核心穩定；膝蓋軌跡穩。" },
+          b:{ name:"Leg Press（腿推機，高次數）", sets:"4組 x 12–20", tip:"控制離心；頂點勿鎖膝；呼吸節奏。" }
         },
         {
-          id:"f3", tag:"上肢爆發",
-          a:{ name:"戰繩 (Battle Rope)", sets:"4組 x 30秒", tip:"核心收緊；肩胛穩；節奏連續。" },
-          b:{ name:"推雪橇/拉雪橇", sets:"4組 x 20–30米", tip:"身體前傾穩；步頻快；保持呼吸。" }
+          id:"f3", tag:"上肢代謝",
+          a:{ name:"波比跳 / 登山者", sets:"4組 x 8–12 / 30–50", tip:"動作流暢；避免塌腰；保持節奏。" },
+          b:{ name:"Machine Chest Press（高次數）", sets:"4組 x 12–15", tip:"全程張力；頂峰停；避免借力彈起。" }
         },
         {
-          id:"f4", tag:"全身補刀",
-          a:{ name:"划船機短衝", sets:"6–10 組：30秒快 + 90秒慢", tip:"快段用力；慢段回復；總 12–20 分鐘。" },
-          b:{ name:"單車/跑步機間歇", sets:"6–10 組：30秒快 + 90秒慢", tip:"選低衝擊器械更易恢復；保持規律。" }
+          id:"f4", tag:"背部代謝",
+          a:{ name:"划船機短衝 / 單車間歇", sets:"視情況加入", tip:"避免過度疲勞；以恢復為先。" },
+          b:{ name:"Lat Pulldown / Seated Row（高次數輪替）", sets:"各 3組 x 12–15", tip:"動作乾淨；肩胛控制；節奏穩。" }
         }
       ]
     }
   };
 
-  // ===== Render =====
+  function safeParse(s){ try{ return JSON.parse(s); } catch(e){ return null; } }
+
+  // Render（有氧卡固定最底）
   function init(){
     const root = document.getElementById("app-root");
     root.innerHTML = "";
@@ -601,17 +437,12 @@
         </div>
       `;
 
-      // 每日有氧卡片（可計入 weekly）
-      html += renderCardioCard(day);
-
       // 動作卡片
       data.exercises.forEach(ex => {
         const pref = localStorage.getItem(`${APP}pref_${ex.id}`) || "a";
         const currentPlan = ex[pref];
-
         const storeKey = `${APP}log_${ex.id}_${pref}`;
         const store = safeParse(localStorage.getItem(storeKey)) || {};
-
         const doneClass = store.done ? "done" : "";
         const lastLog = store.ts
           ? `上次紀錄：${store.val1 || "-"}kg × ${store.val2 || "-"}（${store.ts}）`
@@ -650,19 +481,16 @@
         `;
       });
 
+      // 每日有氧卡片（固定最底）
+      html += renderCardioCard(day);
+
       html += `</div>`;
       root.innerHTML += html;
     }
 
     const lastTab = localStorage.getItem(`${APP}activeTab`) || "mon";
     switchTab(lastTab);
-
-    // render weekly dashboard
     renderWeeklyDashboard();
-  }
-
-  function safeParse(s){
-    try{ return JSON.parse(s); } catch(e){ return null; }
   }
 
   function renderCardioCard(day){
@@ -699,7 +527,7 @@
     `;
   }
 
-  // ===== Tabs =====
+  // Tabs
   window.switchTab = function(day){
     document.querySelectorAll(".tab-content").forEach(e => e.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(e => e.classList.remove("active"));
@@ -712,7 +540,7 @@
     localStorage.setItem(`${APP}activeTab`, day);
   };
 
-  // ===== Plan A/B Toggle =====
+  // Plan A/B Toggle
   window.togglePlan = function(day, exId){
     const k = `${APP}pref_${exId}`;
     const cur = localStorage.getItem(k) || "a";
@@ -722,12 +550,11 @@
     switchTab(day);
   };
 
-  // ===== Save Exercise Log =====
+  // Save Exercise Log
   window.saveExercise = function(id){
     const pref = localStorage.getItem(`${APP}pref_${id}`) || "a";
     const v1 = document.getElementById(`v1_${id}`).value;
     const v2 = document.getElementById(`v2_${id}`).value;
-
     if(!v1 && !v2) return;
 
     const timeStr = zhTime();
@@ -738,14 +565,13 @@
     document.getElementById(`h_${id}`).innerText = `已儲存：${v1 || "-"}kg × ${v2 || "-"}（${timeStr}）`;
   };
 
-  // ===== Cardio Save / Toggle =====
+  // Cardio Save / Toggle
   window.saveCardio = function(day){
     const input = document.getElementById(`cardioMin_${day}`);
     const minutes = Math.max(0, Number(input.value || 0));
     const cur = getCardio(day);
     const next = { minutes, done: cur.done, ts: zhTime() };
     setCardio(day, next);
-
     updateCardioMeta(day);
     renderWeeklyDashboard();
   };
@@ -755,7 +581,6 @@
     const next = { minutes: Number(cur.minutes)||0, done: !cur.done, ts: zhTime() };
     setCardio(day, next);
 
-    // 更新按鈕樣式 / 文字
     const btn = document.querySelector(`#cardio_${day} .toggle-btn`);
     btn.classList.remove("on","off");
     btn.classList.add(next.done ? "on" : "off");
@@ -773,10 +598,9 @@
     if(meta) meta.innerHTML = `${countedText}<br>${tsText}`;
   }
 
-  // ===== Reset =====
+  // Reset（只清本 app keys）
   window.clearAllData = function(){
     if(confirm("確定要重置所有數據（動作紀錄 + 有氧紀錄 + Plan A/B 選擇）？")){
-      // 只清本 app keys（避免清走你其他網站嘅 localStorage）
       const keysToRemove = [];
       for(let i=0; i<localStorage.length; i++){
         const k = localStorage.key(i);
@@ -787,7 +611,7 @@
     }
   };
 
-  // boot
+  // Boot
   init();
 </script>
 </body>
